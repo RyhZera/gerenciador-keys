@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style/my-basic.css">
+    <title>Gerador de Senhas Pro - RyhCode Keys</title>
+</head>
+
+<body>
+
+    <div class="glow-sphere"></div>
+
+    <div class="app-container">
+        <header>
+            <h1>RyhCode Keys</h1>
+            <p class="subtitle">O padrão ouro em criptografia pessoal</p>
+        </header>
+
+        <div class="password-field">
+            <input type="password" id="password-output" readonly placeholder="Carregue no botão abaixo">
+            <button class="copy-btn" id="btn-copy" title="Copiar senha">
+                <svg width="20" height="20" viewBox="0 0 24 24">
+                    <path
+                        d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="strength-container">
+            <div class="strength-meta">
+                <span>Integridade</span>
+                <span id="strength-text" style="color: var(--text-muted)">A aguardar...</span>
+            </div>
+            <div class="meter-track">
+                <div id="meter-bar"></div>
+            </div>
+        </div>
+
+        <div id="expiry-timer" style="margin-top:8px; font-size:12px; color: var(--text-muted);">
+            Expira em 30s
+        </div>
+
+        <div class="controls-grid">
+            <div class="control-group">
+                <div class="range-info">
+                    <label>Complexidade (Bits)</label>
+                    <span id="length-val" class="range-val">16</span>
+                </div>
+                <input type="range" id="length-slider" min="8" max="40" value="16">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <label class="toggle-item">
+                    <div class="toggle-label">A-Z</div>
+                    <input type="checkbox" id="opt-upper" checked>
+                    <div class="toggle-switch"></div>
+                </label>
+
+                <label class="toggle-item">
+                    <div class="toggle-label">a-z</div>
+                    <input type="checkbox" id="opt-lower" checked>
+                    <div class="toggle-switch"></div>
+                </label>
+
+                <label class="toggle-item">
+                    <div class="toggle-label">0-9</div>
+                    <input type="checkbox" id="opt-number" checked>
+                    <div class="toggle-switch"></div>
+                </label>
+
+                <label class="toggle-item">
+                    <div class="toggle-label">#&!</div>
+                    <input type="checkbox" id="opt-symbol">
+                    <div class="toggle-switch"></div>
+                </label>
+            </div>
+        </div>
+
+        <button class="generate-btn" id="btn-generate">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+                <path
+                    d="M7,14C5.62,14 4.5,15.12 4.5,16.5C4.5,17.88 5.62,19 7,19C8.38,19 9.5,17.88 9.5,16.5C9.5,15.12 8.38,14 7,14M12.5,16.5C12.5,15.12 11.38,14 10,14C8.62,14 7.5,15.12 7.5,16.5C7.5,17.88 8.62,19 10,19C11.38,19 12.5,17.88 12.5,16.5M19,12C17.62,12 16.5,13.12 16.5,14.5C16.5,15.88 17.62,17 19,17C20.38,17 21.5,15.88 21.5,14.5C21.5,13.12 20.38,12 19,12M12,4A10,10 0 0,0 2,14A10,10 0 0,0 12,24A10,10 0 0,0 22,14A10,10 0 0,0 12,4M12,22A8,8 0 0,1 4,14A8,8 0 0,1 12,6A8,8 0 0,1 20,14A8,8 0 0,1 12,22Z" />
+            </svg>
+            Gerar sua Key
+        </button>
+    </div>
+
+    <div id="notification">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#22c55e">
+            <path d="M12,2A10,10 0 1,0 22,12A10,10 0 0,0 12,2M10,17L5,12L6.41,10.59L10,14.17L17.59,6.58L19,8L10,17Z" />
+        </svg>
+        <span id="notify-text">Senha copiada para a área de transferência!</span>
+    </div>
+
+    <script src="js/my-basic.js"></script>
+    <script src="js/my-view.js"></script>
+</body>
+
+</html>
+
+<!-- RYHAN CAMILO CAMPOS DESENVOLVEDOR WEB - SISTEMAS DE INFORMAÇÃO - -->
+<!-- CODIGO COM DIREITOS AUTORAIS - FEITO POR RYHAN CAMILO CAMPOS - -->
